@@ -23,6 +23,10 @@ The one-time installer removes its own root `autorun.sh` after success. Do not c
 
 The nine HS effects are Heat, Pump, Bus Compressor, Channel Strip, Para EQ, Tube Strip, Bass Focus, Crush and Saturator. Flex Beat remains available on pad inserts. The included control sheets cover the Arranger and HS effect editing, pages, bypass and presets.
 
+## Illustrated Mixer and Articulation guide
+
+See [the latest Mixer, Arranger, and Articulation screens](MIXER-GUIDE.md). The new screens are from the hardware-tested build and are not yet included in the public ZIP. The install and removal instructions on this page still apply to the current download.
+
 ## Disable or remove automatic startup
 
 - **Temporary bypass:** remove the SD card before restarting, or create a file named `DISABLE_AUTOSTART` inside `WaveGrid` on the card. The MPC starts stock. Remove that file to enable automatic startup again.

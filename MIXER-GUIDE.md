@@ -1,0 +1,32 @@
+# GRIDZILLA 1.4: Mixer, Arranger & Articulation
+
+This guide shows the newer build tested on an MPC Sample, with demo screen renders. **The public ZIP still contains the prior verified build.** See the [installation and recovery guide](INSTALLATION.md) for that download.
+
+## Arrange in full screen
+
+Open **SHIFT + PAD 12**. The Arranger gives the pad lanes more room and keeps timeline controls in view. Holding **SHIFT** keeps the options at the top.
+
+![Full-screen Arranger with taller color-coded lanes](screens/arranger.png)
+
+## Mix without stopping
+
+Open **SHIFT + PAD 5**. Select a channel, then move the physical fader to adjust that channel’s level. The colored outline shows where you are; the number next to the fader shows its level setting, and the meter shows the audio signal. **Pan** adjusts stereo position.
+
+![The selected Mixer channel is outlined in green](screens/mixer.png)
+
+Click the encoder on the highlighted channel to focus its inserts. Turn to move between slots. Click an empty slot to choose a folder, or click a loaded FX slot to open its controls. The top-right **Remove** action is available when a loaded insert is selected.
+
+| Insert focus | Choose a folder |
+| --- | --- |
+| ![An insert selected in the Mixer](screens/inserts.png) | ![FX and Articulation are the only folders](screens/insert-folders.png) |
+
+## Hear an articulation before applying it
+
+1. In Mixer, select a pad with a single sample. Focus **Inserts** and open the picker. On a loaded slot, **SHIFT + encoder click** opens the picker.
+2. Choose **Articulation → Type**, then turn the encoder to highlight a preset.
+3. Press the **right button under Preview** to audition it. This does not apply it or record notes into the sequencer.
+4. Press the encoder to **Apply**, or use **Back** to leave the pad unchanged. To clear an assignment, apply **None**. Save the project to keep applied assignments.
+
+![Articulation browser showing the Preview, Back and Apply controls](screens/articulation-preview.png)
+
+**Preview availability:** The hardware test used a supported single-layer WAV pad and the separate articulation catalog available on that test unit. Layered pads and virtual instruments aren’t supported by this preview path. The factory catalog is not bundled in the public ZIP.

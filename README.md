@@ -18,9 +18,21 @@ The package includes the Grid and Melodic editors, Arranger, Mixer, instruments 
 
 This repository contains documentation and images. Release downloads contain compiled runtime files and the scripts needed to install and launch them. **Application source code is not included.** GitHub's automatically generated “Source code” archives contain only this documentation repository; download `GRIDZILLA-1.4.zip` for the application.
 
+## New Mixer, Arranger and Articulation Preview
+
+These demo screens show the newer GRIDZILLA build tested on the MPC Sample. **They are not yet in the public ZIP above.** The current download remains the verified firmware 1.4 release.
+
+| Full-screen Arranger | Mixer |
+| --- | --- |
+| ![Full-screen Arranger with larger color-coded pad lanes](screens/arranger.png) | ![Mixer with rounded channels, level meters and centered controls](screens/mixer.png) |
+| Insert folders | Articulation Preview |
+| ![Insert picker with only FX and Articulation](screens/insert-folders.png) | ![Articulation browser with Preview above the right button](screens/articulation-preview.png) |
+
+In the test build, the physical fader adjusts the selected channel. In the Articulation browser, the right button auditions the highlighted preset without loading it; click the encoder to apply. See the [illustrated Mixer and Articulation guide](MIXER-GUIDE.md).
+
 ## Gridzilla gallery
 
-The existing gallery from the firmware 1.3 release is retained below, as requested. These images illustrate the interfaces carried forward into the 1.4 build.
+These screens show the interfaces carried forward from the firmware 1.3 release into the current public 1.4 download.
 
 | Grid | Arranger |
 | --- | --- |
