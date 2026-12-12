@@ -1,4 +1,8 @@
-# GRIDZILLA — FIRMWARE 1.4
+# GRIDZILLA | A complete beatmaking workstation on the MPC Sample
+
+Keep the pad-first feel of the MPC Sample and bring MPC Live III–style production tools to it. Build, play, arrange and mix a whole beat on the hardware, without a computer in the session.
+
+[Official Gridzilla site](https://zootedandrebooted.github.io/GRIDZILLA/)
 
 ## 🟢 [DOWNLOAD GRIDZILLA FOR FIRMWARE 1.4](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/download/v1.4.0/GRIDZILLA-1.4.zip)
 
@@ -12,7 +16,17 @@
 
 Download the compiled package from [Releases](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest). Install once, restart with the SD card inserted, and Gridzilla loads automatically—no Mac connection and no recurring Autorun confirmation.
 
-The package includes the Grid and Melodic editors, Arranger, Mixer, instruments and banks, Flex Beat, nine Henry Skillz effects, and the automatic-startup installer and removal tool. New songs start with empty Master insert slots; saved effects and project editing remain supported.
+## Workstation features
+
+- **Up to 128 pad tracks:** Arrange up to 128 pad lanes across banks A–H. These are individual pad lanes, not 128 independent drum programs.
+- **Advanced step editing and piano roll:** Edit drum hits in Grid and pitched MIDI in Melodic. Snap notes to the grid, copy and paste notes, and use Undo/Redo.
+- **Full-song Arranger and live looping:** Build a song from sequences, edit the timeline and loop a section live while you work.
+- **Plugin instruments and one-pad chords:** Play virtual instruments, browse instrument banks and perform chords from triads through 13ths.
+- **Live mixing and per-pad inserts:** Mix while the beat plays with pad and master inserts, faders, meters, mute/solo and nine bundled Henry Skillz effects.
+- **FX and Flex Beat automation:** Record FX moves live or place individual Flex Beat on/off points where you want them in the song.
+- **Live articulation preview:** Highlight a roll, repeat or rudiment and play the pad to hear it. Apply it to keep it, or back out to restore the original. The compatible preset catalog is supplied separately.
+
+The download includes the standalone startup installer and removal tool. New songs start with empty master insert slots.
 
 **Installation requires one initial Autorun Yes confirmation.** That installer removes itself from the SD root after success. Later restarts need no confirmation. Enable Developer Mode and Custom Plug-In Support before installation. Read the [installation and recovery guide](INSTALLATION.md).
 
@@ -20,7 +34,7 @@ This repository contains documentation and images. Release downloads contain com
 
 ## New Mixer, Arranger and Articulation Preview
 
-These demo screens show the newer GRIDZILLA build tested on the MPC Sample. **They are not yet in the public ZIP above.** The current download remains the verified firmware 1.4 release.
+The December 11 public ZIP matches the tested MPC build, including live articulation preview. Screens below illustrate the controls; some labels may reflect an earlier test build.
 
 | Full-screen Arranger | Mixer |
 | --- | --- |
@@ -28,7 +42,7 @@ These demo screens show the newer GRIDZILLA build tested on the MPC Sample. **Th
 | Insert folders | Articulation Preview |
 | ![Insert picker with only FX and Articulation](screens/insert-folders.png) | ![Articulation browser with Preview above the right button](screens/articulation-preview.png) |
 
-In the test build, the physical fader adjusts the selected channel. In the Articulation browser, the right button auditions the highlighted preset without loading it; click the encoder to apply. See the [illustrated Mixer and Articulation guide](MIXER-GUIDE.md).
+The physical fader adjusts the selected channel. In Articulation, play the focused pad to hear the highlighted preset; click the encoder to apply, or back out to restore the original. See the [illustrated Mixer and Articulation guide](MIXER-GUIDE.md).
 
 ## Gridzilla gallery
 
