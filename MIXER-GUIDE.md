@@ -16,6 +16,8 @@ Open **SHIFT + PAD 5**. Select a channel, then move the physical fader to adjust
 
 ![The selected Mixer channel is outlined in green](screens/mixer.png)
 
+**Master inserts** · New projects start with four empty slots. Select **MASTER → Inserts** to add an effect. Saved projects retain their effects, and kits can load a Master chain of their own.
+
 Click the encoder on the highlighted channel to focus its inserts. Turn to move between slots. Click an empty slot to choose a folder, or click a loaded FX slot to open its controls. The top-right **Remove** action is available when a loaded insert is selected.
 
 | Insert focus | Choose a folder |
@@ -33,4 +35,4 @@ Click the encoder on the highlighted channel to focus its inserts. Turn to move 
 
 **Preview availability**
 
-Earlier hardware testing used a supported single-layer WAV pad and a separate articulation catalog. R3 still needs testing on a physical MPC. Layered pads and virtual instruments aren’t supported by this preview path. The factory catalog is not bundled in the public ZIP.
+Earlier hardware testing used a supported single-layer WAV pad and a separate articulation catalog. The [R3 hardware test](INSTALLATION.md#hardware-test-results) covered hands-free startup, all 16 Bank A sounds and stereo playback. Articulation preview was outside the scope of that test. Layered pads and virtual instruments aren’t supported by this preview path. The factory catalog is not bundled in the public ZIP.

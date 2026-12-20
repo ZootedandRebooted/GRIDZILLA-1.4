@@ -6,17 +6,22 @@ Build, play, arrange and mix a full beat on the MPC Sample. GRIDZILLA adds a ful
 
 **Firmware 1.4.0.8 (`d87ac8c12e9`)** · **[Installation and recovery](INSTALLATION.md)** · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)
 
-Choose **GRIDZILLA-1.4.zip** for the compiled app, installer, removal tool and nine Henry Skillz effects. After one Autorun confirmation, GRIDZILLA is set up to launch when you restart with the card inserted.
+Choose **GRIDZILLA-1.4.zip** for the compiled app, installer, removal tool and nine Henry Skillz effects.
 
 GitHub’s automatic “Source code” downloads contain only documentation, licenses and images. No application source code is included.
 
+**[Hands-free startup](INSTALLATION.md#hands-free-startup)** · Approve Autorun once during setup. After installation succeeds, leave the card inserted and power on. No further button presses are needed. If another app has an `autorun.sh` at the top of the card, use a separate card or back up that script first. Moving it disables that app’s automatic startup.
+
+**[Tested on an MPC Sample](INSTALLATION.md#hardware-test-results)** · R3 started hands-free at 20 seconds. Audio was ready at about 26 seconds. All 16 Bank A sounds in the 909 Crisp kit responded to MIDI. The player also confirmed pad response and audible sound. A 36-hit beat at 100 BPM played without clipping or dropped frames in the stereo USB recording.
+
 > [!IMPORTANT]
-> Back up your SD card and allow at least **1 GiB of free space**. R3 passed simulated installs, upgrades and rollbacks. Boot, playback and recovery still need testing on a physical MPC with R3. Use a spare card first.
+> Back up your SD card, leave at least **1 GiB free** and use a spare card for the first install. The updated computer installer passed 14 checks on simulated cards. Clean-card setup and full recovery with this update remain untested on hardware.
 
 ![GRIDZILLA](gridzilla-logo.png)
 
 ## What changed in R3
 
+- The updated Mac and Linux installer detects competing startup scripts and offers a verified backup. If R3 already starts hands-free, you can keep your current installation.
 - The launcher skips a second start when GRIDZILLA is already running.
 - The installer checks the launcher and setup files before copying them. The runtime also checks bank checksum fields and preset folder paths.
 - Upgrades keep earlier releases on the card. All 69 compiled files and 30 sound banks in R3 match the December 11 build.
@@ -31,7 +36,7 @@ GitHub’s automatic “Source code” downloads contain only documentation, lic
 | Grid and Melodic | Edit drum hits and pitched MIDI. Snap notes, copy and paste, undo and redo. |
 | Arranger and looping | Build a song from sequences, move sections and loop a passage while you work. |
 | Instruments | Browse sound banks and play one-pad chords from triads through 13ths. |
-| Mixer and inserts | Adjust faders, mute or solo channels, and add effects to pads or the master. New songs start with empty master insert slots. |
+| Mixer and inserts | Adjust faders, mute or solo channels, and add effects to pads or the master. New songs start with four empty Master insert slots. Saved projects keep their effects. |
 | FX automation | Record moves live or place Flex Beat on/off points on individual pads. |
 | Live articulation | Hear a preset before applying it with a [compatible catalog](INSTALLATION.md#optional-articulation-catalog). |
 
