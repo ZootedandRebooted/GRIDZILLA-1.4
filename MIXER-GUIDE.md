@@ -1,6 +1,8 @@
 # GRIDZILLA 1.4: Mixer, Arranger & Articulation
 
-This guide shows the newer build tested on an MPC Sample, with demo screen renders. **The public ZIP still contains the prior verified build.** See the [installation and recovery guide](INSTALLATION.md) for that download.
+[Download GRIDZILLA 1.4 R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip) · [Installation and recovery](INSTALLATION.md)
+
+R3 includes the Mixer, Arranger and live articulation preview shown here. These illustrations use demo screens. Preview requires a [compatible articulation catalog](INSTALLATION.md#optional-articulation-catalog).
 
 ## Arrange in full screen
 
