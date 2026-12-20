@@ -9,7 +9,7 @@
 
 ## Verify the download
 
-1. Save [the ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip) and [its checksum file](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) in the same folder. Keep the public filename `GRIDZILLA-1.4.zip`. Use the checksum published alongside this download. The hands-free installer update has a new ZIP checksum.
+1. Save [the ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip) and [its checksum file](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) in the same folder. Keep the public filename `GRIDZILLA-1.4.zip`. Use the checksum published alongside this download. This Note Repeat and startup update has a new checksum.
 2. Open a terminal in that folder and run the check for your system.
 
 | System | Command | Expected result |
@@ -20,24 +20,24 @@
 
 **R3 SHA-256**
 
-`4e7ccca7ea13cce92fce03aa2a94b8534625b524ed998c0686d1289030191f51`
+`3e98ba4d8ffb27f404d5d051d8ac4674efee514db916d5ffa9801f40a6e2243b`
 
 If verification fails, stop and download both files again. Once the ZIP passes, extract it and open the folder containing `WaveGrid`, `autorun.sh` and `install.sh`. On macOS or Linux, run `sh install.sh --verify` there to check the unpacked files before copying them.
 
 ## Hands-free startup
 
-**Already running R3 without a prompt?** You’re all set. This update changes the computer installer and documentation. The app, sounds and startup components are unchanged.
+**Upgrading an existing R3 installation?** Run the full install once to get the Note Repeat and loading screen fixes. Accept the new Autorun prompt and wait for `SUCCESS` before restarting. The `--hands-free` option only parks a competing startup script. It cannot install this update.
 
 **Seeing a prompt at every boot?** Power down before removing the card. Look for `autorun.sh` at the top level of every attached drive. GRIDZILLA moves its one-time installer into a backup folder after success. A different script in the root can still trigger a prompt.
 
 - If setup is incomplete, check `WaveGrid/STARTUP-INSTALL-RESULT.txt` and resolve any error before retrying. Leave a pending setup or removal tool in place until you know which operation it belongs to.
-- If R3 already starts and you want to pause a different root script, extract this ZIP and run `sh install.sh --hands-free "/path/to/mounted/SD"` on macOS or Linux. Replace the example path with the card’s mount point. The tool checks for an existing R3 setup, verifies the backup and moves the script under `WaveGrid/autorun-backup-*`. It prints the folder name. If there’s no success log, use the normal installation procedure.
+- If this updated R3 already starts and you want to pause a different root script, extract this ZIP and run `sh install.sh --hands-free "/path/to/mounted/SD"` on macOS or Linux. Replace the example path with the card’s mount point. The tool checks for an existing R3 setup, verifies the backup and moves the script under `WaveGrid/autorun-backup-*`. It prints the folder name. If there’s no success log, use the normal installation procedure.
 - For a manual backup, copy the other app’s root `autorun.sh` to a separate folder on your computer, verify the copy, then move the original into a backup folder away from the card root. On Windows, use this manual method.
 - The other app’s startup features stay off while its script is parked. To restore them, power down and copy its saved `autorun.sh` back to an empty root location. This may bring back the prompt. Never overwrite another app’s file.
 
 ## Upgrading to R3
 
-When upgrading from an older build, the installer keeps earlier runtimes and backs up the previous launcher. Keep the previous release folders, your projects and your samples. Use the [SD-copy installer](#copy-with-macos-or-linux) when possible.
+Save your work, power down and back up the card. Download the current ZIP even if your previous copy has the same name. Use the [SD installer](#copy-with-macos-or-linux) for an existing card. It checks the previous Grid files, keeps the old launcher and backs up the previous Grid folder before replacing a recognized build. If you get a warning about a modified build, keep that card intact and use a spare card for setup.
 
 - Keep `WaveGrid/CURRENT` and `WaveGrid/start.sh` together. The existing startup component reads the card ID from `CURRENT`, and the new launcher selects the R3 runtime.
 - Leave `WaveGrid/Articulation-Live-1274fb3d-r2` in place. R3 uses the live mixer in that folder.
@@ -65,7 +65,7 @@ When updating, merge folders so earlier releases and user files stay in place. I
 
 1. Safely eject the SD card, insert it into the MPC and accept the one-time **Autorun script** prompt.
 2. Wait for installation to finish. The last line of `WaveGrid/STARTUP-INSTALL-RESULT.txt` should begin with `SUCCESS`. If it fails, read the log and resolve the reported problem before retrying.
-3. Restart with the card inserted. Leave the stock screen idle for about 20–30 seconds. A successful installation moves `autorun.sh` out of the card root. Leave it off the root for future restarts.
+3. Restart with the SD card inserted. After the MPC logo, the display may go dark for a few seconds while startup checks run. The GRIDZILLA artwork appears before the normal editor. Leave the controls alone until the editor is ready. Setup moves its own `autorun.sh` out of the card root. Keep the root clear for future starts.
 
 If another drive still offers a script, decline it unless you recognize it and want it to run. See [hands-free startup](#hands-free-startup) for the backup procedure.
 
@@ -74,11 +74,16 @@ If another drive still offers a script, decline it unless you recognize it and w
 | Open | Control |
 | --- | --- |
 | Grid | SHIFT + SEQ |
+| 1/16 Note Repeat | In Grid, hold NOTE REPEAT and press B2, the middle button under the screen. |
 | Mixer and inserts | SHIFT + PAD 5 |
 | Henry Skillz effects | Mixer → pad or MASTER → Inserts → empty slot |
 | Arranger | SHIFT + PAD 12 |
 
 See the [illustrated Mixer, Arranger and Articulation guide](MIXER-GUIDE.md) and [all nine Henry Skillz effects](README.md#henry-skillz-plugins). Flex Beat remains available on pad inserts.
+
+### Set the Note Repeat rate
+
+Open Grid with **SHIFT + SEQ**. Hold **NOTE REPEAT** and choose **B1** for 1/8, **B2** for 1/16 or **B3** for 1/32. Look for the highlighted rate above the lanes. B2 keeps you in the same view and B3 selects a rate without erasing a note. The rate buttons also work when Note Repeat is latched. Hold **SHIFT** with Note Repeat for triplets. When Note Repeat is off, the regular Grid shortcuts return.
 
 ### Master channel
 
@@ -110,15 +115,10 @@ The callback waits for the stock project to be ready and stopped, verifies the f
 
 ## Hardware test results
 
-One Akai MPC Sample running firmware **1.4.0.8** was tested with the **909 Crisp** factory kit. The public download includes the same R3 runtime and startup components used on that unit. The kit comes from the MPC.
+On one MPC Sample running firmware **1.4.0.8**, the player held Note Repeat and pressed B2. **1/16 highlighted and Grid stayed in the same view.** The compiled Grid module in the ZIP matches the tested module byte for byte.
 
-| Check | Result |
-| --- | --- |
-| Startup with the SD card inserted | No button presses or Autorun prompt. R3 started at 20 seconds and audio initialized at about 26 seconds. |
-| Bank A | All 16 MIDI-triggered sounds matched the assigned drums and returned audio on both USB channels. The player separately confirmed physical pad response and audible sound. |
-| Beat playback | A two-bar test with 36 hits, including overlapping notes, played at 100 BPM. The 44.1 kHz stereo USB capture had no clipping or dropped frames. |
-| Stability | The same process was running at 14 minutes with zero restarts. The on-device package check passed. |
+On the next hands-free boot the backlight was off for about 6.8 seconds. At 16.6 seconds after power-on it came back on with the GRIDZILLA artwork. The displayed pixels matched the packaged image. Audio initialized at 19.7 seconds. Startup time varies with the card and project.
 
-An earlier session stopped and the stock app could not reopen the display. A separate card startup script had run in that session. After it was backed up and moved out of the card root, the failure did not recur during the test. The cause remains unconfirmed.
+An earlier R3 playback test on the same device used the factory 909 Crisp kit. All 16 Bank A sounds responded over MIDI on both USB channels. The player confirmed pad response and audible playback. A 36-hit beat at 100 BPM played without clipping or dropped frames in the stereo USB capture. The kit comes from the MPC.
 
-The updated computer installer was tested on simulated cards, including fresh installs, upgrades and startup conflicts. The hardware check used an installed R3 system. A clean-card installation and full recovery with this update have not been tested on another MPC.
+The public installer adds upgrade checks and supports SD cards with other volume names. Those changes were tested on simulated cards. A fresh install and full removal of this ZIP have not been tested on a second MPC.

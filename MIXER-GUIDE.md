@@ -35,4 +35,4 @@ Click the encoder on the highlighted channel to focus its inserts. Turn to move 
 
 **Preview availability**
 
-Earlier hardware testing used a supported single-layer WAV pad and a separate articulation catalog. The [R3 hardware test](INSTALLATION.md#hardware-test-results) covered hands-free startup, all 16 Bank A sounds and stereo playback. Articulation preview was outside the scope of that test. Layered pads and virtual instruments aren’t supported by this preview path. The factory catalog is not bundled in the public ZIP.
+Earlier hardware testing used a supported single-layer WAV pad and a separate articulation catalog. The [MPC Sample checks](INSTALLATION.md#hardware-test-results) covered Note Repeat in Grid and the startup display. An earlier playback check covered all 16 Bank A sounds and stereo output. Articulation preview was outside the scope of that test. Layered pads and virtual instruments aren’t supported by this preview path. The factory catalog is not bundled in the public ZIP.
