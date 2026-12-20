@@ -12,11 +12,11 @@ Open **SHIFT + PAD 12**. The Arranger gives the pad lanes more room and keeps ti
 
 ## Mix without stopping
 
-Open **SHIFT + PAD 5**. Select a channel, then move the physical fader to adjust that channel’s level. The colored outline shows where you are; the number next to the fader shows its level setting, and the meter shows the audio signal. **Pan** adjusts stereo position.
+Open **SHIFT + PAD 5**. Select a channel, then move the physical fader to adjust that channel’s level. The colored outline shows where you are. The number next to the fader shows its level setting, and the meter shows the audio signal. **Pan** adjusts stereo position.
 
 ![The selected Mixer channel is outlined in green](screens/mixer.png)
 
-**Master inserts** · New projects start with four empty slots. Select **MASTER → Inserts** to add an effect. Saved projects retain their effects, and kits can load a Master chain of their own.
+**Master inserts** · New projects start with four empty Master inserts. On project load, GRIDZILLA clears a recognized default chain of Trigger FX, Flex Beat Player and Color Compressor. Edited chains are preserved. An exact manual copy of a recognized default can also be cleared. Use **MASTER → Inserts** to add an effect. [Read about saved effects](INSTALLATION.md#master-channel) before replacing a project.
 
 Click the encoder on the highlighted channel to focus its inserts. Turn to move between slots. Click an empty slot to choose a folder, or click a loaded FX slot to open its controls. The top-right **Remove** action is available when a loaded insert is selected.
 

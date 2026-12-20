@@ -2,72 +2,72 @@
 
 **[Download GRIDZILLA 1.4 R3 (ZIP)](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)** · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)
 
-**Approve setup once.** After a successful installation, leave the SD card inserted and power on. GRIDZILLA starts without a computer or another button press. The launcher requires **MPC Sample firmware 1.4.0.8 (`d87ac8c12e9`)**.
+**Required firmware** · MPC Sample **1.4.0.8** (`d87ac8c12e9`)
 
 > [!IMPORTANT]
-> Back up your SD card and leave at least **1 GiB free**. Use a spare card for your first install. If another app uses `autorun.sh`, decide whether to keep it on a separate card or [back it up](#hands-free-startup) before continuing.
+> This update requires a trusted Mac or Linux computer and an existing, verified SSH connection to the MPC for installation and removal. **Decline any SD Autorun prompt.** Once installed, GRIDZILLA starts hands-free with the prepared card.
+
+The computer installer and new startup sequence have passed [simulated tests](#hardware-test-results). They still need a complete hardware test. Save your work, back up your projects and use a spare card for the first install.
+
+## Before you start
+
+- Use a trusted macOS or Linux computer with OpenSSH, tar and a SHA-256 utility. This update has no Windows-native or SD-only activation method.
+- You need an SSH host alias for the MPC with key-based administrator access as `root`. Verify the MPC host key independently before setup. The installer requires an existing trusted key, never accepts a new key and does not configure SSH. Without this connection, keep your current installation. Stop if the host key changes.
+- Enable **Developer Mode** and **Custom Plug-In Support** under **SHIFT + PAD 8 → Dev Enhancements (Beta)** on the MPC. These settings alone do not establish an SSH connection.
+- Leave at least **1 GiB** free on the SD card. Use letters, digits, spaces, dots, underscores or hyphens in its name. Keep the card root clear of `autorun.sh`. The app also uses internal device storage and temporary space during installation.
 
 ## Verify the download
 
-1. Save [the ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip) and [its checksum file](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) in the same folder. Keep the public filename `GRIDZILLA-1.4.zip`. Use the checksum published alongside this download. This Note Repeat and startup update has a new checksum.
-2. Open a terminal in that folder and run the check for your system.
+Download `GRIDZILLA-1.4.zip` and the matching [checksum file](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) into the same folder. The ZIP contains the compiled app, five required scripts, all 30 sound banks, guides and notices. GitHub’s automatic source archives do not include the app.
 
-| System | Command | Expected result |
-| --- | --- | --- |
-| macOS | `shasum -a 256 -c GRIDZILLA-1.4-SHA256SUMS.txt` | `GRIDZILLA-1.4.zip: OK` |
-| Linux | `sha256sum -c GRIDZILLA-1.4-SHA256SUMS.txt` | `GRIDZILLA-1.4.zip: OK` |
-| Windows PowerShell | `(Get-FileHash .\GRIDZILLA-1.4.zip -Algorithm SHA256).Hash` | All 64 characters match the checksum file, ignoring case. |
+Open a terminal in the download folder. Run the command for your computer.
 
-**R3 SHA-256**
+| System | Command |
+| --- | --- |
+| macOS | `shasum -a 256 -c GRIDZILLA-1.4-SHA256SUMS.txt` |
+| Linux | `sha256sum -c GRIDZILLA-1.4-SHA256SUMS.txt` |
 
-`3e98ba4d8ffb27f404d5d051d8ac4674efee514db916d5ffa9801f40a6e2243b`
+Continue only if the result is `GRIDZILLA-1.4.zip: OK`. Obtain both files from a trusted release. The ZIP has a checksum and no vendor signature.
 
-If verification fails, stop and download both files again. Once the ZIP passes, extract it and open the folder containing `WaveGrid`, `autorun.sh` and `install.sh`. On macOS or Linux, run `sh install.sh --verify` there to check the unpacked files before copying them.
+**SHA-256 for this update**
 
-## Hands-free startup
-
-**Upgrading an existing R3 installation?** Run the full install once to get the Note Repeat and loading screen fixes. Accept the new Autorun prompt and wait for `SUCCESS` before restarting. The `--hands-free` option only parks a competing startup script. It cannot install this update.
-
-**Seeing a prompt at every boot?** Power down before removing the card. Look for `autorun.sh` at the top level of every attached drive. GRIDZILLA moves its one-time installer into a backup folder after success. A different script in the root can still trigger a prompt.
-
-- If setup is incomplete, check `WaveGrid/STARTUP-INSTALL-RESULT.txt` and resolve any error before retrying. Leave a pending setup or removal tool in place until you know which operation it belongs to.
-- If this updated R3 already starts and you want to pause a different root script, extract this ZIP and run `sh install.sh --hands-free "/path/to/mounted/SD"` on macOS or Linux. Replace the example path with the card’s mount point. The tool checks for an existing R3 setup, verifies the backup and moves the script under `WaveGrid/autorun-backup-*`. It prints the folder name. If there’s no success log, use the normal installation procedure.
-- For a manual backup, copy the other app’s root `autorun.sh` to a separate folder on your computer, verify the copy, then move the original into a backup folder away from the card root. On Windows, use this manual method.
-- The other app’s startup features stay off while its script is parked. To restore them, power down and copy its saved `autorun.sh` back to an empty root location. This may bring back the prompt. Never overwrite another app’s file.
+`47d0ee5194ddd0c67caa114ec4780f6299989f10ea18f8314428a9c332c2942b`
 
 ## Upgrading to R3
 
-Save your work, power down and back up the card. Download the current ZIP even if your previous copy has the same name. Use the [SD installer](#copy-with-macos-or-linux) for an existing card. It checks the previous Grid files, keeps the old launcher and backs up the previous Grid folder before replacing a recognized build. If you get a warning about a modified build, keep that card intact and use a spare card for setup.
+Already using R3? The filename is unchanged. Download this update and follow **both steps** below. The installer reuses verified banks on an existing card and leaves earlier card files alone. The new startup ignores old card launchers. It checks the installed startup files and stops on unknown or modified versions.
 
-- Keep `WaveGrid/CURRENT` and `WaveGrid/start.sh` together. The existing startup component reads the card ID from `CURRENT`, and the new launcher selects the R3 runtime.
-- Leave `WaveGrid/Articulation-Live-1274fb3d-r2` in place. R3 uses the live mixer in that folder.
-- If you previously created `WaveGrid/DISABLE_AUTOSTART`, remove that marker when you are ready to enable startup again.
+If a card contains another app’s `autorun.sh`, leave it intact and use a separate card. If `WaveGrid/DISABLE_AUTOSTART` exists, startup has been deliberately disabled. Remove that marker only when you intend to turn startup back on.
 
 ## Install
 
-On the MPC, open **SHIFT + PAD 8 → Dev Enhancements (Beta)**. Enable **Developer Mode** and **Custom Plug-In Support**, accept the prompts and return to the normal screen.
+### 1. Prepare the SD card on the computer
 
-Check for an existing root `autorun.sh` and a `WaveGrid/DISABLE_AUTOSTART` marker. The installer respects that marker. Remove it only when you want startup enabled. Choose **one** of the following ways to prepare the card on your computer.
+1. Save your work and turn the MPC off before removing the card. Disconnect other removable drives from the MPC.
+2. Extract the ZIP **on the computer**. Open a terminal in the extracted `GRIDZILLA-1.4` folder containing `install.sh`, `Setup` and `WaveGrid`. Keep the installer and Setup folder on your computer for later removal.
+3. Run `sh install.sh --verify`. Wait for verification of setup, runtime and all 30 banks.
+4. Mount the card on the computer. Run `sh install.sh --install "/Volumes/MPC SAMPLE"`, replacing the quoted path with the card’s absolute mount path. On Linux, an example is `"/media/yourname/MPC SAMPLE"`. Confirm the destination before running the command.
+5. Wait for **Card data verified**, then safely eject the card. **Keep it out of the MPC until activation is confirmed.** The installer writes banks and two markers. Never copy the entire package or any Autorun script to the card.
 
-### Copy with macOS or Linux
+### 2. Activate once from the computer
 
-From the extracted folder, run `sh install.sh --install "/path/to/mounted/SD"`. Replace the quoted path with the actual mount point of the SD card. Check the destination before continuing. The installer verifies the package and prints the backup location on success.
+Start the MPC **without the card**, wait for the stock application and stop playback. Keep power connected. In the same computer terminal, replace `mpc-test` with your verified MPC SSH alias in all three commands.
 
-If another root script is present, the installer stops before changing the card. Use a separate card to keep that app active. To pause its startup and continue, run `sh install.sh --install "/path/to/mounted/SD" --backup-autorun`. The installer saves and verifies the previous script under `WaveGrid/install-backup-*` before placing GRIDZILLA’s one-time installer on the card.
+| Step | Command | Expected result |
+| --- | --- | --- |
+| Check compatibility | `sh install.sh --check-device mpc-test` | Device and setup files verified. Startup may still be inactive. |
+| Activate | `sh install.sh --activate mpc-test` | GRIDZILLA 1.4 R3 startup installed. |
+| Confirm | `sh install.sh --check-device mpc-test` | Matching R3 startup is installed. |
 
-### Copy manually
+If any check fails, keep the card out and resolve the reported issue first. An unknown configuration is preserved. Do not bypass the host key or checksum checks. The installer does not restart the device.
 
-First [back up any other root script](#hands-free-startup). Copy the entire **WaveGrid** folder and the **autorun.sh** beside it to the top level of the SD card. You should see `WaveGrid` and `autorun.sh` side by side when you open the card. Keep the `Recovery` folder on your computer for removal.
+## Hands-free startup
 
-When updating, merge folders so earlier releases and user files stay in place. If the copy dialog offers only to replace the entire `WaveGrid` folder, cancel and use the SD-copy installer or merge the contents carefully.
+Once activation is confirmed, power off, insert the prepared SD card and power on. The display can briefly go dark after the MPC logo. Wait for the GRIDZILLA artwork and editor. Later starts need only the prepared card. If the MPC offers an Autorun script, decline it and check attached drives.
 
-### Finish on the MPC
+The computer sends verified setup files over the authenticated connection. The MPC verifies the transfer, installs the runtime in internal storage and checks private copies in RAM before launch. The same checks apply when a card mounts late. The card holds bank data and user files.
 
-1. Safely eject the SD card, insert it into the MPC and accept the one-time **Autorun script** prompt.
-2. Wait for installation to finish. The last line of `WaveGrid/STARTUP-INSTALL-RESULT.txt` should begin with `SUCCESS`. If it fails, read the log and resolve the reported problem before retrying.
-3. Restart with the SD card inserted. After the MPC logo, the display may go dark for a few seconds while startup checks run. The GRIDZILLA artwork appears before the normal editor. Leave the controls alone until the editor is ready. Setup moves its own `autorun.sh` out of the card root. Keep the root clear for future starts.
-
-If another drive still offers a script, decline it unless you recognize it and want it to run. See [hands-free startup](#hands-free-startup) for the backup procedure.
+If the stock editor stays open, confirm that the card is inserted, enabled and has no root Autorun file. Check the card name and run the device check again with the card out. Leave unfamiliar startup files intact.
 
 ## Using Gridzilla
 
@@ -87,7 +87,9 @@ Open Grid with **SHIFT + SEQ**. Hold **NOTE REPEAT** and choose **B1** for 1/8, 
 
 ### Master channel
 
-New projects start with four empty Master insert slots. To add an effect, open **SHIFT + PAD 5 → MASTER → Inserts** and select a slot. Saved projects retain their existing effects. Kits and previously saved sessions may already have a Master chain.
+New projects start with four empty Master inserts. On project load, GRIDZILLA clears a recognized default chain of Trigger FX, Flex Beat Player and Color Compressor. Edited chains are preserved. An exact manual copy of a recognized default can also be cleared.
+
+Open **SHIFT + PAD 5 → MASTER → Inserts** to add an effect. These effects remain available for manual use. Loading alone leaves the saved project file unchanged. Check saved effects, especially older rack presets, before saving over a project. This update registers effects from internal runtime paths and retains the R3 catalog mapping. One experimental development path has been replaced.
 
 ## Optional articulation catalog
 
@@ -97,28 +99,21 @@ Highlight a preset and play the focused pad to audition it. Click the encoder to
 
 ## Disable or remove automatic startup
 
-**For one stock boot**, take the card out before restarting. To keep automatic startup off with the card inserted, create an empty file named `DISABLE_AUTOSTART` inside `WaveGrid`. Remove that file to enable it again.
+**For one stock boot**, power down and remove the SD card. To leave the card inserted with startup off, place an empty `DISABLE_AUTOSTART` file inside `WaveGrid`. Remove the marker to resume hands-free startup.
 
-**To remove automatic startup**, keep the matching `WaveGrid` folder on the card and follow these steps.
-
-1. From the extracted R3 package, copy `Recovery/autorun.sh` to the top level of the SD card as `autorun.sh`. Only replace a file you know belongs to GRIDZILLA.
-2. Insert the card and accept the removal prompt once. Check `WaveGrid/STARTUP-REMOVAL-RESULT.txt` for `SUCCESS`.
-3. Restart the MPC. Your GRIDZILLA files, projects and samples stay on the card.
-
-If you already use a developer shell on the MPC, `sh "/media/<card-name>/WaveGrid/Startup/install-startup.sh" --remove` performs the same removal. Substitute your card name. The device script also supports `--verify` and `--install`.
+**To remove the startup integration**, start the MPC without the card. From this update’s verified folder on the computer, run `sh install.sh --remove mpc-test` using your verified SSH alias. Wait for confirmation and restart. This removes the activation configuration for this update. It leaves inactive program files, projects, samples and card data in place. An older installation does not reactivate automatically.
 
 ## How startup is installed
 
-R3 keeps the original startup path. The installer places a compiled callback in `/data/gridzilla-startup/1.4-r1` and its configuration in `/var/lib/alsa/conf.d/99-gridzilla-startup.conf`. Leave the `-r1` suffix unchanged. The callback runs during audio initialization. Keep both parts together and use the removal installer above. Deleting only the callback can interfere with audio startup.
-
-The callback waits for the stock project to be ready and stopped, verifies the firmware and runtime, and makes one launch attempt per boot. The stock app stays available if the matching package is missing, disabled or fails verification. The installer backs up recognized startup configurations and refuses unrelated ones. It leaves the firmware image, bootloader and audio settings unchanged.
+The compiled callback lives in `/data/gridzilla-startup/1.4-r1`. The runtime is stored under `/data/gridzilla-startup`. The activation file is `/var/lib/alsa/conf.d/99-gridzilla-startup.conf`. Use the removal command above. Deleting the callback while its configuration is active can interrupt audio startup.
 
 ## Hardware test results
 
-On one MPC Sample running firmware **1.4.0.8**, the player held Note Repeat and pressed B2. **1/16 highlighted and Grid stayed in the same view.** The compiled Grid module in the ZIP matches the tested module byte for byte.
+**This computer-assisted package** passed local checks using simulated cards, SSH transport, firmware, services and app launch. A full hardware installation, recovery, saved FX recall and playback test of this combined update are still pending. The previous Daybreak scan covered the earlier public ZIP. The new package has not been rescanned by Daybreak.
 
-On the next hands-free boot the backlight was off for about 6.8 seconds. At 16.6 seconds after power-on it came back on with the GRIDZILLA artwork. The displayed pixels matched the packaged image. Audio initialized at 19.7 seconds. Startup time varies with the card and project.
+**Earlier component tests on one MPC Sample running 1.4.0.8**
 
-An earlier R3 playback test on the same device used the factory 909 Crisp kit. All 16 Bank A sounds responded over MIDI on both USB channels. The player confirmed pad response and audible playback. A 36-hit beat at 100 BPM played without clipping or dropped frames in the stereo USB capture. The kit comes from the MPC.
-
-The public installer adds upgrade checks and supports SD cards with other volume names. Those changes were tested on simulated cards. A fresh install and full removal of this ZIP have not been tested on a second MPC.
+- In Grid, B2 selected 1/16 while Note Repeat was held. The Grid view stayed open.
+- After reopening a project with the recognized default chain, all four Master slots were empty. The saved project file was unchanged.
+- On an earlier hands-free boot, GRIDZILLA artwork appeared at about 16.6 seconds and audio initialized at 19.7 seconds. Timing varies.
+- All 16 Bank A sounds in the factory 909 Crisp kit responded over MIDI. The player confirmed physical pad response and audible output. These checks predate the new installer.
