@@ -1,8 +1,8 @@
 # Install GRIDZILLA 1.4 R3 on Akai MPC Sample
 
-**[Download GRIDZILLA-1.4.zip](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)** · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)
+**[Download GRIDZILLA 1.4 R3 (ZIP)](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)** · [SHA-256 checksum](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-SHA256SUMS.txt) · [Verification results](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4-Verification.json)
 
-R3 is the GRIDZILLA package revision. The launcher requires **MPC Sample firmware 1.4.0.8 (`d87ac8c12e9`)**.
+R3 is the GRIDZILLA package revision. The [R3 release notes](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest) describe the changes. The launcher requires **MPC Sample firmware 1.4.0.8 (`d87ac8c12e9`)**.
 
 > [!IMPORTANT]
 > Back up your SD card and leave at least **1 GiB free**. Use a spare card first. Fresh installs, upgrades and rollbacks passed in temporary folders. R3 still needs boot, playback and recovery testing on a physical MPC.
@@ -85,6 +85,6 @@ If you already use a developer shell on the MPC, `sh "/media/<card-name>/WaveGri
 
 ## How startup is installed
 
-The installer places a compiled callback in `/data/gridzilla-startup/1.4-r1` and its configuration in `/var/lib/alsa/conf.d/99-gridzilla-startup.conf`. The callback runs during audio initialization. Keep both parts together and use the removal installer above. Deleting only the callback can interfere with audio startup.
+R3 keeps the original startup path. The installer places a compiled callback in `/data/gridzilla-startup/1.4-r1` and its configuration in `/var/lib/alsa/conf.d/99-gridzilla-startup.conf`. Leave the `-r1` suffix unchanged. The callback runs during audio initialization. Keep both parts together and use the removal installer above. Deleting only the callback can interfere with audio startup.
 
 The callback waits for the stock project to be ready and stopped, verifies the firmware and runtime, and makes one launch attempt per boot. The stock app stays available if the matching package is missing, disabled or fails verification. The installer backs up recognized startup configurations and refuses unrelated ones. It leaves the firmware image, bootloader and audio settings unchanged.

@@ -1,4 +1,4 @@
-# GRIDZILLA 1.4: Mixer, Arranger & Articulation
+# GRIDZILLA 1.4 R3 — Mixer, Arranger & Articulation
 
 [Download GRIDZILLA 1.4 R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip) · [Installation and recovery](INSTALLATION.md)
 
@@ -31,4 +31,6 @@ Click the encoder on the highlighted channel to focus its inserts. Turn to move 
 
 ![Articulation browser showing the Preview, Back and Apply controls](screens/articulation-preview.png)
 
-**Preview availability:** The hardware test used a supported single-layer WAV pad and the separate articulation catalog available on that test unit. Layered pads and virtual instruments aren’t supported by this preview path. The factory catalog is not bundled in the public ZIP.
+**Preview availability**
+
+Earlier hardware testing used a supported single-layer WAV pad and a separate articulation catalog. R3 still needs testing on a physical MPC. Layered pads and virtual instruments aren’t supported by this preview path. The factory catalog is not bundled in the public ZIP.

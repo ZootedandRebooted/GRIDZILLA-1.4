@@ -19,9 +19,9 @@ GitHub’s automatic “Source code” downloads contain only documentation, lic
 
 - The launcher skips a second start when GRIDZILLA is already running.
 - The installer checks the launcher and setup files before copying them. The runtime also checks bank checksum fields and preset folder paths.
-- Upgrades keep earlier releases on the card. All 69 compiled files and 30 sound banks match the December 11 build.
+- Upgrades keep earlier releases on the card. All 69 compiled files and 30 sound banks in R3 match the December 11 build.
 
-**Upgrading from an earlier 1.4 build?** Follow the [upgrade steps](INSTALLATION.md#upgrading-to-r3). Keep the supplied `Articulation-Live-1274fb3d-r2` folder. R3 still uses it for the live mixer.
+**Upgrading to R3?** Follow the [upgrade steps](INSTALLATION.md#upgrading-to-r3). Keep the supplied `Articulation-Live-1274fb3d-r2` folder. R3 still uses it for the live mixer.
 
 ## Workstation features
 
@@ -79,4 +79,4 @@ Henry Skillz's DSP is credited under its included MIT notice. Roboto Mono notice
 
 All 14 shell scripts passed syntax checks and ShellCheck. All 113 internal checksums matched. ClamAV detected no malware in the ZIP or its unpacked files. See [how to verify your download](INSTALLATION.md#verify-the-download) before installation.
 
-[Official GRIDZILLA site](https://zootedandrebooted.github.io/GRIDZILLA/) · [Download the latest ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)
+[Official GRIDZILLA site](https://zootedandrebooted.github.io/GRIDZILLA/) · [R3 release notes](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest) · [Download the R3 ZIP](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip)
