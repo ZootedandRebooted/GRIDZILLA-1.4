@@ -12,7 +12,14 @@ Open **SHIFT + PAD 12**. The Arranger gives the pad lanes more room and keeps ti
 
 ## Mix without stopping
 
-Open **SHIFT + PAD 5**. Select a channel, then move the physical fader to adjust that channel’s level. The colored outline shows where you are. The number next to the fader shows its level setting, and the meter shows the audio signal. **Pan** adjusts stereo position.
+Open **SHIFT + PAD 5**. Select a pad channel and move the physical fader. Mixer stays open as the level changes. The colored outline marks the selected channel. **Pan** adjusts stereo position.
+
+| Readout | What it tells you |
+| --- | --- |
+| Beside the fader | The level setting. It stays visible even when the pad is silent. |
+| Bottom of the strip | The higher of the left and right audio peaks in dBFS over the last 0.6 seconds. After silence, it returns to **−INF**. |
+
+For example, a fader can be at **0.0 dB** while a hit peaks at **−12.0 dBFS**. Moving the fader changes the level. To change MIDI velocity for a whole pad row, use [Select All in Row](INSTALLATION.md#select-all-in-row) in Grid and then reopen Pad Bank Tools.
 
 ![The selected Mixer channel is outlined in green](screens/mixer.png)
 

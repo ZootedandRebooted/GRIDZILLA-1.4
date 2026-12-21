@@ -31,11 +31,11 @@ Continue only if the result is `GRIDZILLA-1.4.zip: OK`. Obtain both files from a
 
 **SHA-256 for this update**
 
-`47d0ee5194ddd0c67caa114ec4780f6299989f10ea18f8314428a9c332c2942b`
+`a4b6605f347917cd43ae32c8b7620b3e12428a2c9bd497ed599089a7104f316c`
 
 ## Upgrading to R3
 
-Already using R3? The filename is unchanged. Download this update and follow **both steps** below. The installer reuses verified banks on an existing card and leaves earlier card files alone. The new startup ignores old card launchers. It checks the installed startup files and stops on unknown or modified versions.
+Already using R3? This Mixer and Grid update uses the same filename. Download this update and follow **both steps** below. The installer reuses verified banks on an existing card and leaves earlier card files alone. The new startup ignores old card launchers. It checks the installed startup files and stops on unknown or modified versions.
 
 If a card contains another app’s `autorun.sh`, leave it intact and use a separate card. If `WaveGrid/DISABLE_AUTOSTART` exists, startup has been deliberately disabled. Remove that marker only when you intend to turn startup back on.
 
@@ -69,7 +69,7 @@ The computer sends verified setup files over the authenticated connection. The M
 
 If the stock editor stays open, confirm that the card is inserted, enabled and has no root Autorun file. Check the card name and run the device check again with the card out. Leave unfamiliar startup files intact.
 
-## Using Gridzilla
+## Using GRIDZILLA
 
 | Open | Control |
 | --- | --- |
@@ -81,6 +81,14 @@ If the stock editor stays open, confirm that the card is inserted, enabled and h
 
 See the [illustrated Mixer, Arranger and Articulation guide](MIXER-GUIDE.md) and [all nine Henry Skillz effects](README.md#henry-skillz-plugins). Flex Beat remains available on pad inserts.
 
+### Read the Mixer levels
+
+Open **SHIFT + PAD 5**, select a pad channel and move the physical fader to adjust its level while staying in Mixer. The number beside the fader is the level setting. The number at the bottom of the strip shows the louder of the left and right audio peaks in dBFS. It holds a peak for about 0.6 seconds and returns to **−INF** after silence.
+
+### Scroll through Grid
+
+With playback stopped, turn the wheel in either direction. The red cursor moves one visible step at a time. Very fast turns can combine wheel movements so that the cursor travels fewer steps. The outline follows the current note and clears on empty steps.
+
 ### Set the Note Repeat rate
 
 Open Grid with **SHIFT + SEQ**. Hold **NOTE REPEAT** and choose **B1** for 1/8, **B2** for 1/16 or **B3** for 1/32. Look for the highlighted rate above the lanes. B2 keeps you in the same view and B3 selects a rate without erasing a note. The rate buttons also work when Note Repeat is latched. Hold **SHIFT** with Note Repeat for triplets. When Note Repeat is off, the regular Grid shortcuts return.
@@ -90,6 +98,30 @@ Open Grid with **SHIFT + SEQ**. Hold **NOTE REPEAT** and choose **B1** for 1/8, 
 New projects start with four empty Master inserts. On project load, GRIDZILLA clears a recognized default chain of Trigger FX, Flex Beat Player and Color Compressor. Edited chains are preserved. An exact manual copy of a recognized default can also be cleared.
 
 Open **SHIFT + PAD 5 → MASTER → Inserts** to add an effect. These effects remain available for manual use. Loading alone leaves the saved project file unchanged. Check saved effects, especially older rack presets, before saving over a project. This update registers effects from internal runtime paths and retains the R3 catalog mapping. One experimental development path has been replaced.
+
+## Select All in Row
+
+With playback and recording stopped, choose a pad on the main Grid (**SHIFT + SEQ**). Hold **Shift + Pad Bank**, press **Pad Bank Tools**, then release the buttons.
+
+Turn the wheel one click right from **Select Chord** to **Select All in Row** and press **Apply**. The menu closes. White outlines mark all notes on that pad across the current sequence, including notes in other bars. Turn the wheel to scroll through them. Selecting and scrolling leave the notes unchanged.
+
+### Edit the selection
+
+1. Reopen **Pad Bank Tools**. The first choice is **Velocity**.
+2. Turn the wheel to choose an edit and press **Apply** to open the adjustment.
+3. Turn the wheel to set the amount. **Apply** commits the change as one undo group and returns you to Grid. **Back** discards the pending amount and returns you to the list.
+
+| Edit | Effect |
+| --- | --- |
+| Velocity | Raises or lowers the selected notes together within 1–127 |
+| Nudge | Moves the notes earlier or later by the displayed number of ticks |
+| Length | Adds or removes ticks from each note |
+| Transpose MIDI | Changes MIDI note numbers and may move the notes to a different pad |
+| Tune Pad (drum pads) | Changes the tuning of the selected notes on the same drum pad, following Scale Lock when enabled |
+
+Press **Back** from the list to return to Grid with the selection intact. To clear the outlines, reopen **Pad Bank Tools**, turn one click left from **Velocity** to **Deselect Row** and press **Apply**. Changing pads or sequences also clears the selection.
+
+If a MIDI transpose moves notes onto a pad with other hits, the selection clears so those hits stay out of the group. Grid rejects ambiguous duplicates, unmapped destinations and moves that would collide with another hit or cross a sequence boundary.
 
 ## Optional articulation catalog
 
@@ -111,7 +143,13 @@ The compiled callback lives in `/data/gridzilla-startup/1.4-r1`. The runtime is 
 
 **This computer-assisted package** passed local checks using simulated cards, SSH transport, firmware, services and app launch. A full hardware installation, recovery, saved FX recall and playback test of this combined update are still pending. The previous Daybreak scan covered the earlier public ZIP. The new package has not been rescanned by Daybreak.
 
-**Earlier component tests on one MPC Sample running 1.4.0.8**
+**Mixer and Grid tests on one MPC Sample running 1.4.0.8**
+
+- Moving the physical fader changed the selected pad level and kept Mixer open. A single MIDI hit on B01 measured −11.997 dBFS and displayed **−12.0 dBFS**.
+- In a fast wheel test, Grid displayed all 107 accepted cursor steps across both directions. Fast wheel movements can be combined between frames.
+- **Select All in Row** closed Tools immediately and highlighted 68 notes on B01. Reopening Tools and pressing **Back** kept the selection. No notes were changed during this check. The five edit operations were tested in simulation.
+
+**Earlier component tests on the same MPC**
 
 - In Grid, B2 selected 1/16 while Note Repeat was held. The Grid view stayed open.
 - After reopening a project with the recognized default chain, all four Master slots were empty. The saved project file was unchanged.
