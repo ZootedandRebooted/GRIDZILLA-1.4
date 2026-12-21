@@ -9,6 +9,17 @@
 
 The computer installer and new startup sequence have passed [simulated tests](#hardware-test-results). They still need a complete hardware test. Save your work, back up your projects and use a spare card for the first install.
 
+## Security and row selection update
+
+The filename is unchanged. [Check the SHA-256](#verify-the-download) to identify this update, then repeat both setup steps.
+
+This update addresses two issues reported by Daybreak on the previous ZIP.
+
+- **Saved projects** · GRIDZILLA maps recognized older effect names to verified runtime copies. Unrecognized SD plug-ins will not load. Check the inserts before saving over an older project.
+- **Henry Skillz presets** · Use regular folders for presets. GRIDZILLA refuses symbolic links when reading or saving presets.
+
+[Select All in Row](#select-all-in-row) now keeps each hit outlined as the cursor moves, including the last note in a bar. Changes in velocity or length no longer hide the outline.
+
 ## Before you start
 
 - Use a trusted macOS or Linux computer with OpenSSH, tar and a SHA-256 utility. This update has no Windows-native or SD-only activation method.
@@ -31,11 +42,11 @@ Continue only if the result is `GRIDZILLA-1.4.zip: OK`. Obtain both files from a
 
 **SHA-256 for this update**
 
-`a4b6605f347917cd43ae32c8b7620b3e12428a2c9bd497ed599089a7104f316c`
+`42af40f2e508320734d63613e6d3b0c7b0ff9ca024b2d6c6199ab134815c834d`
 
 ## Upgrading to R3
 
-Already using R3? This Mixer and Grid update uses the same filename. Download this update and follow **both steps** below. The installer reuses verified banks on an existing card and leaves earlier card files alone. The new startup ignores old card launchers. It checks the installed startup files and stops on unknown or modified versions.
+Already using R3? This security and Grid update uses the same filename. Download this update and follow **both steps** below. The installer reuses verified banks on an existing card and leaves earlier card files alone. The new startup ignores old card launchers. It checks the installed startup files and stops on unknown or modified versions.
 
 If a card contains another app’s `autorun.sh`, leave it intact and use a separate card. If `WaveGrid/DISABLE_AUTOSTART` exists, startup has been deliberately disabled. Remove that marker only when you intend to turn startup back on.
 
@@ -79,7 +90,7 @@ If the stock editor stays open, confirm that the card is inserted, enabled and h
 | Henry Skillz effects | Mixer → pad or MASTER → Inserts → empty slot |
 | Arranger | SHIFT + PAD 12 |
 
-See the [illustrated Mixer, Arranger and Articulation guide](MIXER-GUIDE.md) and [all nine Henry Skillz effects](README.md#henry-skillz-plugins). Flex Beat remains available on pad inserts.
+See the [illustrated Mixer, Arranger and Articulation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md) and [all nine Henry Skillz effects](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/README.md#henry-skillz-plugins). Flex Beat remains available on pad inserts.
 
 ### Read the Mixer levels
 
@@ -141,13 +152,13 @@ The compiled callback lives in `/data/gridzilla-startup/1.4-r1`. The runtime is 
 
 ## Hardware test results
 
-**This computer-assisted package** passed local checks using simulated cards, SSH transport, firmware, services and app launch. A full hardware installation, recovery, saved FX recall and playback test of this combined update are still pending. The previous Daybreak scan covered the earlier public ZIP. The new package has not been rescanned by Daybreak.
+**This computer-assisted package** passed local checks using simulated cards, SSH transport, firmware, services and app launch. A full hardware installation, recovery, saved FX recall and playback test of this combined update are still pending. The fixes passed local tests for 60 recognized plug-in names, 44 rejected paths and 56 preset slots. The updated ZIP has not been rescanned by Daybreak.
 
 **Mixer and Grid tests on one MPC Sample running 1.4.0.8**
 
 - Moving the physical fader changed the selected pad level and kept Mixer open. A single MIDI hit on B01 measured −11.997 dBFS and displayed **−12.0 dBFS**.
 - In a fast wheel test, Grid displayed all 107 accepted cursor steps across both directions. Fast wheel movements can be combined between frames.
-- **Select All in Row** closed Tools immediately and highlighted 68 notes on B01. Reopening Tools and pressing **Back** kept the selection. No notes were changed during this check. The five edit operations were tested in simulation.
+- **Select All in Row** closed Tools and kept all 68 B01 notes selected across eight bars. On bar 1, all five hits had complete outlines, including the last note after the cursor moved away. The test made no edits. Reopening Tools and pressing **Back** also preserved the selection. The five edit operations were tested in simulation.
 
 **Earlier component tests on the same MPC**
 
