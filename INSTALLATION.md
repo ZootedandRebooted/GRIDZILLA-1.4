@@ -16,7 +16,7 @@ The filename is unchanged. [Check the SHA-256](#verify-the-download) to identify
 This update addresses two issues reported by Daybreak on the previous ZIP.
 
 - **Saved projects** · GRIDZILLA maps recognized older effect names to verified runtime copies. Unrecognized SD plug-ins will not load. Check the inserts before saving over an older project.
-- **Henry Skillz presets** · Use regular folders for presets. GRIDZILLA refuses symbolic links when reading or saving presets.
+- **effect presets** · Use regular folders for presets. GRIDZILLA refuses symbolic links when reading or saving presets.
 
 [Select All in Row](#select-all-in-row) now keeps each hit outlined as the cursor moves, including the last note in a bar. Changes in velocity or length no longer hide the outline.
 
@@ -87,10 +87,10 @@ If the stock editor stays open, confirm that the card is inserted, enabled and h
 | Grid | SHIFT + SEQ |
 | 1/16 Note Repeat | In Grid, hold NOTE REPEAT and press B2, the middle button under the screen. |
 | Mixer and inserts | SHIFT + PAD 5 |
-| Henry Skillz effects | Mixer → pad or MASTER → Inserts → empty slot |
+| Insert effects | Mixer → pad or MASTER → Inserts → empty slot |
 | Arranger | SHIFT + PAD 12 |
 
-See the [illustrated Mixer, Arranger and Articulation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md) and [all nine Henry Skillz effects](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/README.md#henry-skillz-plugins). Flex Beat remains available on pad inserts.
+See the [illustrated Mixer, Arranger and Articulation guide](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/MIXER-GUIDE.md) and [using insert effects](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/blob/main/README.md#using-insert-effects). Flex Beat remains available on pad inserts.
 
 ### Read the Mixer levels
 
