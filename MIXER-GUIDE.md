@@ -23,7 +23,7 @@ For example, a fader can be at **0.0 dB** while a hit peaks at **−12.0 dBFS**.
 
 ![The selected Mixer channel is outlined in green](screens/mixer.png)
 
-**Saved effects and presets** · R3 uses verified copies of recognized older effects and blocks unknown SD plug-ins. Check the insert slots before saving over an older project. Keep Henry Skillz presets in regular folders without symbolic links. [See the security and row selection update](INSTALLATION.md#security-and-row-selection-update).
+**Saved effects and presets** · R3 uses verified copies of recognized older effects and blocks unknown SD plug-ins. Check the insert slots before saving over an older project. Keep effect presets in regular folders without symbolic links. [See the security and row selection update](INSTALLATION.md#security-and-row-selection-update).
 
 **Master inserts** · New projects start with four empty Master inserts. On project load, GRIDZILLA clears a recognized default chain of Trigger FX, Flex Beat Player and Color Compressor. Edited chains are preserved. An exact manual copy of a recognized default can also be cleared. Use **MASTER → Inserts** to add an effect. [Read about saved effects](INSTALLATION.md#master-channel) before replacing a project.
 
