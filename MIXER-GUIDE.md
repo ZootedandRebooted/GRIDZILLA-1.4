@@ -2,7 +2,7 @@
 
 [Download GRIDZILLA 1.4 R3](https://github.com/ZootedandRebooted/GRIDZILLA-1.4/releases/latest/download/GRIDZILLA-1.4.zip) · [Installation and recovery](INSTALLATION.md)
 
-R3 includes the Mixer, Arranger and live articulation preview shown here. These illustrations use demo screens. Preview requires a [compatible articulation catalog](INSTALLATION.md#optional-articulation-catalog).
+R3 includes the Mixer, Arranger and live articulation preview shown here. These illustrations use demo screens. The [Articulation gallery](INSTALLATION.md#articulation-gallery) includes the original GRIDZILLA bank.
 
 ## Arrange in full screen
 
@@ -36,12 +36,12 @@ Click the encoder on the highlighted channel to focus its inserts. Turn to move 
 ## Hear an articulation before applying it
 
 1. In Mixer, select a pad with a single sample. Focus **Inserts** and open the picker. On a loaded slot, **SHIFT + encoder click** opens the picker.
-2. Choose **Articulation → Type**, then turn the encoder to highlight a preset.
-3. Press the **right button under Preview** to audition it. This does not apply it or record notes into the sequencer.
+2. Choose **Articulation**, then turn the encoder to highlight a picture.
+3. While stopped, highlighting a picture automatically auditions the selected sample. During playback, the focused pad’s sequence plays the highlighted articulation. Auditioning does not record notes or commit the pad setting.
 4. Press the encoder to **Apply**, or use **Back** to leave the pad unchanged. To clear an assignment, apply **None**. Save the project to keep applied assignments.
 
-![Articulation browser showing the Preview, Back and Apply controls](screens/articulation-preview.png)
+![Purple picture gallery with Apply and Back controls](screens/articulation-preview.png)
 
 **Preview availability**
 
-Earlier hardware testing used a supported single-layer WAV pad and a separate articulation catalog. The [MPC Sample checks](INSTALLATION.md#hardware-test-results) covered Note Repeat in Grid and the startup display. An earlier playback check covered all 16 Bank A sounds and stereo output. Articulation preview was outside the scope of that test. Layered pads and virtual instruments aren’t supported by this preview path. The factory catalog is not bundled in the public ZIP.
+The gallery contains 196 original GRIDZILLA articulation presets, plus None. Automatic stopped previews are supported for a pad with one readable WAV sample. Layered pads and virtual instruments are not supported by this automatic preview path. The factory catalog is not bundled. The images are illustrations rendered by the native gallery, not hardware captures. The automatic audition, native playback preview, cancel, apply and save/reopen were verified on a physical spare MPC Sample using a disposable test project.
